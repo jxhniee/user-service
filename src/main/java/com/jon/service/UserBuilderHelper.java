@@ -7,6 +7,7 @@ import com.jon.model.User;
 import software.amazon.awssdk.services.cognitoidentityprovider.model.AdminGetUserResponse;
 import software.amazon.awssdk.services.cognitoidentityprovider.model.AttributeType;
 import software.amazon.awssdk.services.cognitoidentityprovider.model.UserType;
+import software.amazon.awssdk.services.cognitoidentityprovider.model.GetUserResponse;
 
 import java.time.Instant;
 import java.util.HashMap;
@@ -28,6 +29,10 @@ public class UserBuilderHelper {
     public User build(AdminGetUserResponse rslts) {
         return build(rslts.username(), rslts.userAttributes(), rslts.userStatusAsString(),
                 rslts.enabled(), rslts.userCreateDate(), rslts.userLastModifiedDate());
+    }
+
+    public User build(GetUserResponse rslts) {
+        return  build(rslts.username(), rslts.userAttributes(), null, null, null, null);
     }
 
     private User build(String username, List<AttributeType> attributes, String status, Boolean enabled, Instant created, Instant modified) {

@@ -14,4 +14,6 @@ public interface UserService {
     UserPage listUsers(int limit, String token);
 
     User getUserById(String id);
+
+    User getProfile(String accessToken);
 } 
