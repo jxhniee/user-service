@@ -1,0 +1,16 @@
+package com.jon.service;
+
+import com.jon.model.LoginRequest;
+import com.jon.model.LoginResponse;
+import com.jon.model.RegisterRequest;
+import com.jon.model.User;
+
+public interface UserService {
+    User register(RegisterRequest request);
+
+    LoginResponse login(LoginRequest request);
+
+    UserPage listUsers(int limit, String token);
+
+    Use
+} 
